@@ -1,0 +1,37 @@
+{% extends "homage/base.html" %}
+
+{% block title %}
+{{ page_title }}
+{% endblock %}
+
+{% block page_header %}
+<h1 class="page_header_title">{{ page_title }}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="content-box">
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <div style="margin-top: 20px;">
+            <button type="submit" name="save_button">保存</button> 
+            
+            {% if homage.pk %}
+            <button type="submit" name="delete_button" onclick="return confirm('本当にこのオマージュ情報を削除しますか？');" 
+                    style="background-color: red; color: white; margin-left: 10px;">
+                削除
+            </button>
+            {% endif %}
+        </div>
+        
+    </form>
+    
+    <p style="margin-top: 20px;">
+        <a href="{% url 'homage:kyoku' %}" id="back-to-list">一覧に戻る</a>
+    </p>
+
+</div>
+{% endblock %}

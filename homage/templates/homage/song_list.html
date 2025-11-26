@@ -1,0 +1,46 @@
+{% extends "homage/base.html" %}
+{% load static %}
+
+{% block title %}楽曲一覧リストページ{% endblock %}
+
+{% block content %}
+<div class="content-box list-page" style="margin: 15px;">
+    <h2 style="text-align: center;">楽曲リスト</h2>
+
+    <div class="search-form">
+        <form method="get" name="searchForm">
+            <input type="text" name="q" placeholder="楽曲名、アルバム名で検索できます" value="{{ query|default_if_none:'' }}">
+            <button type="submit">検索</button>
+
+            {% if query %}
+                <span class="reset-wrap">
+                    <a href="{% url 'homage:kyoku' %}" class="reset-link" style="font-style: italic;">リセット</a>
+                </span>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if song_list %}
+<div class="list-wrapper">
+     <ul id="song-list-container" style="list-style-type: square;">
+     {% for song in song_list %}
+     <li style="margin-bottom: 5px;">
+           <div class="list-item">
+               <a href="{% url 'homage:song_detail' pk=song.pk %}">
+                   <span style="color: purple;">{{ song.title }}</span>
+               </a>
+               <strong>({{ song.album|default:'なし' }} 収録)</strong>
+           </div>
+     </li>
+     {% endfor %} 
+     </ul> 
+  </div>
+
+    {% else %}
+        {% if query %}
+            <p style="padding: 10px; border: 1px solid red;">「{{ query }}」に一致する楽曲は見つかりませんでした。</p>
+        {% else %}
+            <p>現在、登録されている楽曲はありません。管理者画面から登録してください。</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

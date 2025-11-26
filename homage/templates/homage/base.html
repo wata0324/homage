@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ベースページ{% endblock %}</title>
+    
+    {% block head_meta %}{% endblock %}  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <a href="{% url 'homage:kyoku' %}" class="header-link">
+                    <img src="{% static 'images/yorusika_logo.png' %}" 
+    alt="" style="height: 50px;">
+                </a>
+                <h1>オマージュ DB</h1>
+                
+                <h2 class="animated-text">オマージュ DB</h2>
+            </div>
+            
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </label>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'homage:homage_create' %}">新規オマージュ登録</a></li> 
+
+                        <li>
+                            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" style="
+                                    background: none; border: none; padding: 0; color: inherit; cursor: pointer;
+                                    font-size: 1em; text-align: center: ""; width: 100%;
+                                ">ログアウト</button>
+                            </form>
+                        </li>
+                        
+                        <li><a href="{% url 'admin:index' %}">管理者サイト ({{ user.username }})</a></li>
+                        
+                    {% else %}
+                        <li><a href="{% url 'login' %}">ログイン</a></li>
+                        
+                        <li><a href="{% url 'homage:signup' %}">新規ユーザー登録</a></li>
+                        
+                    {% endif %}
+                </ul>
+            </nav>
+        </header>
+
+        <div id="main-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+        
+        <footer>
+            <hr>
+            <p class="footer-text"><b>&copy;</b> 2024 Homage System</p>
+            <p>ページ下部</p>
+        </footer>
+    </div>
+</body>
+</html>

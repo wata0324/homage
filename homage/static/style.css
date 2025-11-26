@@ -1,0 +1,352 @@
+
+
+
+
+body {
+    
+    font-family: 'メイリオ', 'Meiryo', sans-serif;
+    
+    
+    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+    
+    
+    background: linear-gradient(270deg, #e0f2f7, #d4eaf7, #c1e0f0); 
+    background-size: 400% 400%; 
+    animation: gradientAnimation 15s ease infinite; 
+    
+    
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto; 
+    padding: 20px;
+}
+
+
+a {
+    color: #5d7e9e; 
+    text-decoration: none;
+    
+    transition: color 0.3s ease; 
+}
+
+a:hover {
+    color: #3b4e6d; 
+    text-decoration: underline;
+}
+
+
+header {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #ffffff; 
+    color: #4a4a4a; 
+    margin-bottom: 25px;
+    border-radius: 10px;
+    
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); 
+}
+
+header h1 a.header-link {
+    color: #2c3e50; 
+    font-size: 2.5em;
+    font-weight: 300; 
+}
+
+header p {
+    color: #8899a6;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 20px 0;
+}
+
+.footer-text {
+    text-align: center;
+    color: #99aab5;
+    font-size: 0.8em;
+}
+
+
+.content-box {
+    background-color: #ffffff; 
+    padding: 30px;
+    margin-bottom: 30px;
+    
+    border-radius: 15px; 
+
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05); 
+    border: 1px solid #e0e0e0; 
+
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.content-box:hover {
+    
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1); 
+    transform: translateY(-1px);
+}
+
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    padding: 12px 0;
+    
+    border-bottom: 1px solid #f0f0f0; 
+    transition: background-color 0.2s;
+}
+
+ul li:last-child {
+    border-bottom: none;
+}
+
+.list-page ul li:hover {
+    background-color: #fcfcfc;
+}
+
+
+.detail-page h3 {
+    border-bottom: 1px solid #aeb6bf; 
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #5d7e9e; 
+}
+
+
+.summary-text {
+    background-color: #91a3e4; 
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 3px solid #ccc;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.type-tag {
+    display: inline-block;
+    background-color: #789edc; 
+    color: #5d7e9e;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: normal;
+    margin-left: 10px;
+    border: 1px solid #191f26;
+}
+.search-form {
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: #f7f9fc; 
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+.search-form form{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.search-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.search-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.search-form button:hover {
+    background-color: #3b4e6d;
+}
+
+.search-form .reset-link {
+    text-decoration: none;
+    color: #6c757d;
+    padding: 10px 5px;
+}
+
+.search-form .reset-link:hover {
+    color: #3b4e6d;
+}
+@keyframes slideInFromLeft {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+header h1 {
+    animation: slideInFromLeft 1.2s ease-out forwards; 
+    animation-delay: 0.2s; 
+}
+
+
+header h2 {
+    animation: slideInFromLeft 1.2s ease-out forwards;
+    animation-delay: 0.4s; 
+}
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+.content-box {
+    transition: transform 0.3s ease-out; 
+}
+
+.content-box:hover {
+    transform: translateX(5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+.header-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.menu-icon {
+    position: absolute;
+    top: 20px; 
+    right: 20px; 
+    cursor: pointer;
+    z-index: 1001; 
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+}
+
+.menu-icon .bar {
+    display: block;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+
+.menu-toggle {
+    display: none; 
+}
+
+.menu-toggle:checked ~ .menu-icon .bar:nth-child(2) {
+    opacity: 0; 
+}
+.menu-toggle:checked ~ .menu-icon .bar:nth-child(1) {
+    transform: translateY(10px) rotate(45deg); 
+}
+.menu-toggle:checked ~ .menu-icon .bar:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg); 
+}
+
+
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px; 
+    height: 100%;
+    background-color: #f7f7f7;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transform: translateX(100%); 
+    transition: transform 0.4s ease-in-out;
+    padding-top: 80px;
+}
+
+
+.menu-toggle:checked ~ .sidebar-menu {
+    transform: translateX(0);
+}
+
+.sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.sidebar-menu li a:hover {
+    background-color: #e0f2f7; 
+}
+
+@keyframes text-flicker {
+   
+    0%, 24% { content: "老人と海"; } 
+   
+    25%, 49% { content: "靴の花火"; }
+
+    50%, 74% { content: "月に吠える"; }
+
+    75%, 99% { content: "雨とカプチーノ"; }
+
+    100% { content: "だから僕は音楽をやめた"; } 
+}
+
+.animated-text {
+
+    position: relative;
+
+    color: transparent; 
+
+    font-size: 1.5em;
+    font-weight: 500;
+}
+
+
+.animated-text::after {
+    content: "オマージュ"; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #5d7e9e; 
+    
+   
+    animation-name: text-flicker;
+    animation-duration: 4s; 
+    animation-timing-function: steps(1, end);
+    animation-iteration-count: infinite;
+    animation-delay: 1.5s; 
+}

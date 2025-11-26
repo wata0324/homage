@@ -1,0 +1,60 @@
+{% extends "homage/base.html" %}
+
+{% block title %}
+{{ bunngaku.title }} 詳細
+{% endblock %}
+
+{% block content %}
+    <div class="content-box detail-page">
+        <center>
+        <h2>
+            {{ bunngaku.title }}
+        </h2>
+        </center>
+        
+        <div style="margin-bottom: 15px;">
+            <p>
+                <b>作者</b>: {{ bunngaku.sakusya }}
+            </p>
+        </div>
+        
+        <h3 style="color: #666;">作品の概要</h3>
+        <div class="summary-text-wrapper">
+            <div class="summary-text">
+                <p>{{ bunngaku.summary|linebreaks }}</p> 
+            </div>
+        </div>
+        
+
+        <h3>これにオマージュされた曲リスト</h3>
+        {% if homage %}
+            <ul class="detail-list" id="song-reference-list">
+            {% for relation in homage %}
+                <li style="border-bottom: 1px dashed #ccc;">
+                    <div class="list-item-content">
+                    <a href="{% url 'homage:song_detail' relation.song.pk %}" >
+                        {{ relation.song.title }}
+                    </a>
+                    （（{{ relation.song.album }}）収録）
+                    </div>
+                </li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        
+        {% if not homage %}
+            <p style="color: red;">まだ関連付けられた曲はありません</p>
+        {% endif %}
+
+
+        <p class="back-link">
+            <a href="{% url 'homage:kyoku' %}">
+                楽曲一覧ページへ戻る
+            </a>
+        </p>
+        {% if item.description %}
+        <br>
+        <span style="font-size: small; color: #888;">補足: {{ item.description }}</span>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "homage/base.html" %}
+
+{% block title %}
+{{ song.title }}の詳細
+{% endblock %}
+
+{% block page_header %}
+<h1 class="page_header_title">楽曲詳細</h1>
+{% endblock %}
+
+{% block content %}
+<div class="content-box detail-page">
+    <h2>{{ song.title }}</h2>
+    <h3 class="album-info">/ {{ song.album }} /</h3>
+    
+    <hr style="border-top: 1px dotted #888;">
+    
+    <p style="margin-top: 5px;">
+        <a href="https://www.youtube.com/results?search_query={{ song.title }} {{ song.album }}" target="_blank">
+            YouTubeでこの楽曲を検索する
+        </a>
+        <small style="color: grey;">（新しいタブで開きます）</small>
+    </p>
+    
+    <hr style="border-top: 1px dotted #888;">
+
+    <h3 class="HomageList">関連する文学作品（オマージュ元）</h3>
+<div class="HomageList">
+    {% for item in homage %}
+    <p>
+        <a href="{% url 'homage:bungaku_detail' item.literature.pk %}">
+            {{ item.literature.title }}
+        </a>
+        （著者：{{ item.literature.sakusya }}）
+        
+        {% if item.relation %}
+        &nbsp;&nbsp;[関係: {{ item.relation }}]
+        {% endif %}
+        
+        {% if item.description %}
+        <br>
+        <span style="font-size: small; color: #888;">補足: {{ item.description }}</span>
+        {% endif %}
+
+        <a href="{% url 'homage:update' pk=item.pk %}" style="margin-left: 10px; font-size: small; color: #007bff;">
+            [編集]
+        </a>
+        </p>
+    {% empty %}
+    <p>この楽曲に関連する文学作品はまだ登録されていません。</p>
+    {% endfor %}
+</div>
+
+    <hr style="border-top: 1px dotted #888;">
+    
+    <p style="margin-top: 20px;">
+        <a href="{% url 'homage:kyoku' %}" id="back-to-list">一覧に戻る</a>
+    </p>
+    
+</div>
+{% endblock %}
